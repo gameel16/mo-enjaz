@@ -264,7 +264,7 @@
             const now = new Date();
             const timeStr = now.toLocaleString('ar-SA');
             const orderNumber = Math.floor(Math.random() * 900000 + 100000);
-            const message = `*السلام عليكم احتاج خدمات قانونية - مكتب مذكرة إنجاز*%0A%0A📋 *الخدمات المطلوبة:*%0A${serviceNames.replace(/\n/g, '%0A')}%0A%0A📝 *الملاحظات:* ${notes || "لا توجد ملاحظات"}%0A⏱️ *وقت الطلب:* ${timeStr}%0A🆔 *رقم الطلب:* #${orderNumber}%0A🏢 *الفرع:* ${branchName}%0A✅ يرجى التكرم بالمتابعة.`;
+            const message = `*السلام عليكم احتاج خدمات قانونية - مكتب مذكرة إنجاز*%0A%0A📋 *الخدمات المطلوبة:*%0A${serviceNames.replace(/\n/g, '%0A')}%0A%0A📝 *الملاحظات:* ${notes || "لا توجد ملاحظات"}%0A⏱️ *وقت الطلب:* ${timeStr}%0A *شكراً لكم* #${orderNumber}%0A🏢 *الفرع:* ${branchName}%0A✅ يرجى التكرم بالمتابعة.`;
             let whatsappNumber = '';
             if (selectedValue === "0505720022") whatsappNumber = "966505720022";
             else if (selectedValue === "0505290529") whatsappNumber = "966505290529";
