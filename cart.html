@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة الطلبات - مكتب مذكرة إنجاز</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* أنماط خاصة بصفحة السلة */
+        .cart-page-wrapper {
+            background: linear-gradient(145deg, #f8fafd 0%, #f1f5f9 100%);
+            min-height: 100vh;
+            padding: 140px 0 80px;
+        }
+        .cart-page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .cart-header-page {
+            background: linear-gradient(135deg, var(--deep-navy) 0%, #0f2b4d 100%);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 3px solid var(--gold);
+        }
+        .cart-header-page h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cart-header-page h2 i { color: var(--gold); }
+        .back-link {
+            background: rgba(255,255,255,0.12);
+            color: var(--gold);
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s;
+            border: 1px solid rgba(197,160,40,0.4);
+        }
+        .back-link:hover {
+            background: var(--gold);
+            color: var(--deep-navy);
+        }
+        .cart-content { padding: 40px; }
+        .cart-items-list {
+            background: #ffffff;
+            border-radius: 32px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+        .cart-item-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .cart-item-card:hover {
+            background: #fafcff;
+            transform: translateX(-5px);
+        }
+        .cart-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .cart-item-name i { color: var(--gold); font-size: 1.4rem; }
+        .remove-cart-item {
+            background: rgba(158,45,47,0.08);
+            border: none;
+            color: #b91c1c;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .remove-cart-item:hover {
+            background: #b91c1c;
+            color: white;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 70px 30px;
+            background: #fef9f0;
+            border-radius: 32px;
+        }
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .order-details-section {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+        }
+        .form-group { margin-bottom: 28px; }
+        .form-group label {
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 24px;
+            border: 1.5px solid #e2e8f0;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.2s;
+        }
+        textarea:focus, select:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        .submit-order-page {
+            background: linear-gradient(95deg, var(--deep-navy) 0%, #163a5e 100%);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.25s;
+        }
+        .submit-order-page:hover {
+            background: linear-gradient(95deg, var(--gold) 0%, #d4af37 100%);
+            color: var(--deep-navy);
+        }
+        @media (max-width: 768px) {
+            .cart-page-container { margin: 20px; }
+            .cart-header-page { padding: 20px 24px; }
+            .cart-content { padding: 24px; }
+            .cart-item-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo-area">
+            <i class="fas fa-balance-scale logo-icon"></i>
+            <div class="office-name">مكتب <span>مذكرة إنجاز</span><br><small>للخدمات القانونية</small></div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html#services">الخدمات</a>
+            <a href="index.html#branches">الفروع</a>
+            <a href="index.html#contact">تواصل</a>
+        </div>
+    </div>
+</nav>
+
+<div class="cart-page-wrapper">
+    <div class="cart-page-container">
+        <div class="cart-header-page">
+            <h2><i class="fas fa-shopping-cart"></i> سلة الطلبات</h2>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-right"></i> الرجوع للخدمات</a>
+        </div>
+        <div class="cart-content">
+            <div id="cartItemsContainer" class="cart-items-list"></div>
+            <div class="order-details-section">
+                <div class="form-group">
+                    <label><i class="fas fa-pen-fancy"></i> ملاحظات إضافية (اختياري)</label>
+                    <textarea id="cartOrderNotes" rows="3" placeholder="أضف أي تفاصيل تود إخبارنا بها..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-store"></i> اختر الفرع الأقرب إليك</label>
+                    <select id="cartBranchSelect">
+                        <option value="0505720022">🏛️ فرع نجران - 📞 0505720022</option>
+                        <option value="0505290529">🌊 فرع جدة - 📞 0505290529</option>
+                        <option value="0536432432">🌿 فرع جيزان - 📞 0536432432</option>
+                    </select>
+                </div>
+                <button id="submitCartOrderBtn" class="submit-order-page">
+                    <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="developer-sign">
+            <p>تطوير وبرمجة: جميل داوود</p>
+            <a href="https://wa.me/966563637670?text=السلام عليكم " target="_blank" class="footer-wa"><i class="fab fa-whatsapp"></i> واتساب: 0563637670</a>
+            <small>© 2026 مكتب مذكرة إنجاز - جميع الحقوق محفوظة</small>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        function loadCartItems() {
+            const cart = JSON.parse(localStorage.getItem('legalCart')) || [];
+            const container = document.getElementById('cartItemsContainer');
+            if (!container) return;
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-cart"><i class="fas fa-box-open"></i><p>سلة الطلبات فارغة حالياً<br>يمكنك إضافة خدمات من <a href="index.html#services">صفحة الخدمات</a></p></div>`;
+                return;
+            }
+            let html = '';
+            cart.forEach((item, idx) => {
+                html += `
+                    <div class="cart-item-card" data-index="${idx}">
+                        <div class="cart-item-name"><i class="fas fa-gavel"></i><span>${escapeHtml(item.name)}</span></div>
+                        <button class="remove-cart-item" data-index="${idx}"><i class="fas fa-trash-alt"></i> إزالة</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.querySelectorAll('.remove-cart-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(btn.getAttribute('data-index'));
+                    let cartArr = JSON.parse(localStorage.getItem('legalCart')) || [];
+                    cartArr.splice(index, 1);
+                    localStorage.setItem('legalCart', JSON.stringify(cartArr));
+                    loadCartItems();
+                    if (window.updateMainCartBadge) window.updateMainCartBadge();
+                });
+            });
+        }
+
+        function submitCartOrder() {
+            let cart = JSON.parse(localStorage.getItem('legalCart')) || [];
+            if (cart.length === 0) { alert("لا توجد خدمات في السلة."); return; }
+            const branchSelect = document.getElementById('cartBranchSelect');
+            const selectedValue = branchSelect.value;
+            const branchName = branchSelect.options[branchSelect.selectedIndex]?.text || "فرع نجران";
+            const notes = document.getElementById('cartOrderNotes').value;
+            const serviceNames = cart.map(s => `• ${s.name}`).join('\n');
+            const now = new Date();
+            const timeStr = now.toLocaleString('ar-SA');
+            const orderNumber = Math.floor(Math.random() * 900000 + 100000);
+            const message = `*السلام عليكم احتاج خدمات قانونية - مكتب مذكرة إنجاز*%0A%0A📋 *الخدمات المطلوبة:*%0A${serviceNames.replace(/\n/g, '%0A')}%0A%0A📝 *الملاحظات:* ${notes || "لا توجد ملاحظات"}%0A⏱️ *وقت الطلب:* ${timeStr}%0A🆔 *رقم الطلب:* #${orderNumber}%0A🏢 *الفرع:* ${branchName}%0A✅ يرجى التكرم بالمتابعة.`;
+            let whatsappNumber = '';
+            if (selectedValue === "0505720022") whatsappNumber = "966505720022";
+            else if (selectedValue === "0505290529") whatsappNumber = "966505290529";
+            else if (selectedValue === "0536432432") whatsappNumber = "966536432432";
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+            localStorage.removeItem('legalCart');
+            loadCartItems();
+            if (window.updateMainCartBadge) window.updateMainCartBadge();
+            alert("✅ تم إرسال الطلب بنجاح! سيتم التواصل معك عبر واتساب.");
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartItems();
+            document.getElementById('submitCartOrderBtn').addEventListener('click', submitCartOrder);
+        });
+    })();
+</script>
+</body>
+</html>
