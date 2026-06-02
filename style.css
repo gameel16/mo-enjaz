@@ -108,7 +108,7 @@ h2:after {
 .hero {
     background: linear-gradient(135deg, #0a1f3e 0%, #102a4e 100%), url('img/ph/hero.jpg') center/cover no-repeat;
     background-repeat: repeat;
-    padding: 100px 0 50px;
+    padding: 150px 0 100px;
     color: white;
 }
 .hero-content {
