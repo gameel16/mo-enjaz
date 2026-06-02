@@ -119,7 +119,7 @@ h2:after {
     flex-wrap: wrap;
 }
 .hero-text {
-    flex: 1.5;
+    flex: 1.0;
     text-align: center;
 }
 .hero-image {
@@ -148,7 +148,7 @@ h2:after {
         margin-top: 20px;
     }
     .hero h1 {
-        font-size: 1.5rem;
+        font-size: 1.8rem;
     }
 }
 
