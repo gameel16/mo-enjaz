@@ -44,26 +44,16 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!container) return;
     const branches = [
         { 
-            name: "فرع نجران", 
+            name: "الرئيسي", 
             wa: "0505720022", 
-            lat: 17.574782, 
-            lng: 44.349329,
-            locationName: "نجران - المملكة العربية السعودية"
+            
         },
         { 
-            name: "فرع جدة", 
+            name: "كافة مناطق المملكة", 
             wa: "0505290529", 
-            lat: 21.484220, 
-            lng: 39.369640,
-            locationName: "جدة - المملكة العربية السعودية"
+    
         },
-        { 
-            name: "فرع جيزان", 
-            wa: "0536432432", 
-            lat: 16.880446, 
-            lng: 42.58967,
-            locationName: "جيزان - المملكة العربية السعودية"
-        }
+        
     ];
     container.innerHTML = '';
     branches.forEach(b => {
@@ -74,7 +64,6 @@ document.addEventListener('DOMContentLoaded', function() {
             <h3>${b.name}</h3>
             <p><i class="fab fa-whatsapp"></i> ${b.wa}</p>
             <a href="https://wa.me/966${b.wa}?text=السلام عليكم%20أرغب%20بخدمات%20قانونية" target="_blank" class="branch-wa"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
-            <a href="https://www.google.com/maps?q=${b.lat},${b.lng}" target="_blank" class="branch-location"><i class="fas fa-map-marker-alt"></i> الموقع على الخريطة</a>
         `;
         container.appendChild(card);
     });
